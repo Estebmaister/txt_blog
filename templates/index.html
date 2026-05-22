@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TXT Blog</title>
+  <link rel="icon" href="data:,">
+  <script src="/static/theme.js"></script>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="site-header">
+      <div class="header-row">
+        <div>
+          <p class="eyebrow">TXT Blog</p>
+          <h1>Chapters</h1>
+        </div>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" aria-pressed="false" title="Switch to dark theme">
+          <svg class="theme-icon theme-icon-moon" aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M20.5 15.2A8.5 8.5 0 0 1 8.8 3.5a8.5 8.5 0 1 0 11.7 11.7Z"></path>
+          </svg>
+          <svg class="theme-icon theme-icon-sun" aria-hidden="true" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+    <section class="post-list" aria-label="Posts">
+      {{range .Posts}}
+      <article class="post-item">
+        <a href="/post/{{.Slug}}">{{.Title}}</a>
+        <span>{{.FileName}}</span>
+      </article>
+      {{else}}
+      <p>No .txt files were found in posts/.</p>
+      {{end}}
+    </section>
+  </main>
+</body>
+</html>

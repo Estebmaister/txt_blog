@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{.Post.Title}}</title>
+  <link rel="icon" href="data:,">
+  <script src="/static/theme.js"></script>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="reader">
+    <nav class="reader-toolbar" aria-label="Reader actions">
+      <a href="/">Back to chapters</a>
+      <div class="toolbar-actions">
+        <div class="font-controls" aria-label="Reading font size">
+          <button class="reader-control" type="button" data-font-decrease aria-label="Decrease reading font size" title="Decrease reading font size">A-</button>
+          <button class="reader-control reader-control-reset" type="button" data-font-reset aria-label="Reset reading font size" title="Reset reading font size">100%</button>
+          <button class="reader-control" type="button" data-font-increase aria-label="Increase reading font size" title="Increase reading font size">A+</button>
+        </div>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" aria-pressed="false" title="Switch to dark theme">
+          <svg class="theme-icon theme-icon-moon" aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M20.5 15.2A8.5 8.5 0 0 1 8.8 3.5a8.5 8.5 0 1 0 11.7 11.7Z"></path>
+          </svg>
+          <svg class="theme-icon theme-icon-sun" aria-hidden="true" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+          </svg>
+        </button>
+      </div>
+    </nav>
+    {{template "post_nav.html" .}}
+    <article class="post">
+      <header>
+        <p class="source-name">{{.Post.FileName}}</p>
+        <h1>{{.Post.Title}}</h1>
+      </header>
+      <div class="content">
+        {{.Post.BodyHTML}}
+      </div>
+    </article>
+    {{template "post_nav.html" .}}
+  </main>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>404 - Lost Chapter</title>
+  <link rel="icon" href="data:,">
+  <script src="/static/theme.js"></script>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="lost-shell">
+    <nav class="reader-toolbar lost-toolbar" aria-label="Page actions">
+      <a href="/">Back to chapters</a>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" aria-pressed="false" title="Switch to dark theme">
+        <svg class="theme-icon theme-icon-moon" aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M20.5 15.2A8.5 8.5 0 0 1 8.8 3.5a8.5 8.5 0 1 0 11.7 11.7Z"></path>
+        </svg>
+        <svg class="theme-icon theme-icon-sun" aria-hidden="true" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+        </svg>
+      </button>
+    </nav>
+
+    <section class="lost-stage" aria-labelledby="lost-title">
+      <div class="lost-copy">
+        <p class="eyebrow">Missing route</p>
+        <p class="lost-code" aria-hidden="true">404</p>
+        <h1 id="lost-title">This chapter slipped between pages.</h1>
+        <p class="lost-message">
+          The path <code>{{.Path}}</code> is not in the table of contents. The archive scanner found a few stable signals nearby.
+        </p>
+        <div class="lost-actions" aria-label="Recovery actions">
+          <a class="primary-action" href="/">Open the chapter list</a>
+          {{if .Latest}}<a class="secondary-action" href="/post/{{.Latest.Slug}}">Try the latest signal</a>{{end}}
+        </div>
+      </div>
+
+      <div class="lost-map" aria-hidden="true">
+        <svg class="lost-trail" viewBox="0 0 420 420">
+          <path class="trail-shadow" d="M62 316 C96 238, 169 275, 190 204 S282 141, 335 74"></path>
+          <path class="trail" d="M62 316 C96 238, 169 275, 190 204 S282 141, 335 74"></path>
+          <g class="beacon beacon-one">
+            <circle cx="62" cy="316" r="24"></circle>
+            <text x="62" y="324">4</text>
+          </g>
+          <g class="beacon beacon-two">
+            <circle cx="194" cy="198" r="34"></circle>
+            <text x="194" y="210">0</text>
+          </g>
+          <g class="beacon beacon-three">
+            <circle cx="335" cy="74" r="24"></circle>
+            <text x="335" y="82">4</text>
+          </g>
+        </svg>
+        <div class="scanner-line"></div>
+        <div class="map-readout">
+          <span>Signal</span>
+          <strong>chapter-not-found</strong>
+        </div>
+      </div>
+    </section>
+
+    {{if .Suggestions}}
+    <section class="signal-list" aria-labelledby="signal-title">
+      <div>
+        <p class="eyebrow">Recovered signals</p>
+        <h2 id="signal-title">Try one of these chapters</h2>
+      </div>
+      <div class="signal-grid">
+        {{range .Suggestions}}
+        <a class="signal-card" href="/post/{{.Slug}}">
+          <span>{{.FileName}}</span>
+          <strong>{{.Title}}</strong>
+        </a>
+        {{end}}
+      </div>
+    </section>
+    {{end}}
+  </main>
+</body>
+</html>
